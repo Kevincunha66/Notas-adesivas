@@ -1,0 +1,250 @@
+/* ---------- RESET / VARS ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap');
+
+:root{
+  --gold-1: #f7d774;
+  --gold-2: #c8a94c;
+  --glass-bg: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,215,0,0.14);
+  --muted: #cfcfcf;
+  --bg-a: #18202c;
+  --bg-b: #0f1218;
+}
+
+*{ box-sizing: border-box; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; transition: all .18s ease; }
+html,body{ height:100%; margin:0; font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial; background: linear-gradient(135deg, var(--bg-a) 0%, var(--bg-b) 60%, #0a0c11 100%); color:#eaeaea; }
+
+/* ---------- LAYOUT PRINCIPAL ---------- */
+body{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:28px 20px;
+}
+
+.container-aplicativo{
+  width:100%;
+  max-width:1500px;
+  margin:0 auto;
+  display:flex;
+  gap:40px;
+  flex-wrap:wrap;
+  justify-content:center;
+  padding:8px;
+}
+
+/* BARRA DE TAREFAS */
+.coluna-entrada{
+  width:100%;
+  max-width:420px;
+  display:flex;
+  justify-content:center;
+}
+
+.cartao-entrada{
+  width:100%;
+  padding:34px;
+  border-radius:20px;
+  background: var(--glass-bg);
+  border:1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+
+  position:relative;
+  z-index:1;
+}
+
+.cartao-entrada::before{
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -3px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,215,0,0.06);
+  box-shadow: 0 0 20px rgba(255,215,0,0.03);
+  z-index: 0;
+}
+
+.cartao-entrada > * { position: relative; z-index: 2; }
+
+.cartao-entrada h1{ margin:0; font-size:2.05rem; color:var(--gold-1); font-weight:600; letter-spacing:0.2px; }
+.cartao-entrada p{ margin:0; color:var(--muted); font-size:0.98rem; }
+
+/*  FORM / INPUTS  */
+.secao-entrada{ display:flex; flex-direction:column; gap:14px; width:100%; }
+
+#inputTitulo, #inputDescricao, #inputDataConclusao, #inputHoraConclusao, #selectPrioridade{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  background: rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.06);
+  color:#fff;
+  font-size:15px;
+  outline:none;
+}
+
+#inputDescricao{ min-height:72px; resize:vertical; font-size:15px; }
+
+#inputTitulo:focus, #inputDescricao:focus, #inputDataConclusao:focus, #inputHoraConclusao:focus, #selectPrioridade:focus{
+  border-color: rgba(247,215,116,0.9);
+  box-shadow: 0 6px 18px rgba(247,215,116,0.06);
+}
+
+/*  FILTROS  */
+.secao-filtros{
+  display:flex; flex-wrap:wrap; gap:10px; padding-top:8px;
+  border-top:1px solid rgba(255,215,0,0.08); align-items:center;
+}
+.secao-filtros label{ color:var(--muted); margin-right:6px; font-weight:600; font-size:0.95rem; }
+
+.filtro-btn{
+  padding:7px 12px; border-radius:14px; background: rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06); color:#eaeaea; font-weight:600; cursor:pointer; font-size:13px;
+}
+.filtro-btn.filtro-ativo{
+  background: linear-gradient(90deg,var(--gold-1),var(--gold-2)); color:#000; border-color: rgba(0,0,0,0.06);
+  box-shadow: 0 6px 24px rgba(200,169,76,0.12);
+}
+
+/*  BOTÃO PRINCIPAL  */
+#botaoAdicionarTarefa{
+  padding:14px; border-radius:12px; border:none; cursor:pointer;
+  background: linear-gradient(135deg,var(--gold-1),var(--gold-2)); color:#000; font-weight:700;
+  width:100%; box-shadow: 0 8px 28px rgba(200,169,76,0.12);
+}
+#botaoAdicionarTarefa:hover{
+  transform:translateY(-3px);
+  box-shadow: 0 0 14px rgba(247,215,116,0.85), 0 10px 40px rgba(200,169,76,0.12);
+}
+
+/*  COLUNA DE NOTAS / GRID  */
+.coluna-notas{
+  flex-grow:1; max-width:1000px; display:flex; gap:20px; flex-wrap:wrap; justify-content:center; align-content:flex-start; padding-top:6px;
+}
+
+/*  NOTAS (COLORIDAS)  */
+
+.nota-adesiva{
+  width:250px;
+  min-height:220px;
+  padding:16px;
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  position:relative;
+  overflow:visible;
+  border:1px solid rgba(0,0,0,0.08);
+
+  background-clip: padding-box;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.02);
+
+  opacity:0; transform: translateY(14px) scale(0.98);
+  animation: nota-entrar .52s cubic-bezier(.22,.9,.38,1) forwards;
+}
+
+@keyframes nota-entrar{
+  0%{ opacity:0; transform: translateY(20px) scale(0.96); }
+  100%{ opacity:1; transform: translateY(0) scale(1); }
+}
+
+.nota-titulo{
+  margin:0;
+  font-size:1.25rem;
+  font-weight:700;
+  color: #111;
+  text-overflow:ellipsis;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.nota-descricao{
+  margin:0;
+  font-family:"Caveat", cursive;
+  font-size:1.15rem;
+  color:#111;
+  line-height:1.25;
+  flex-grow:1;
+  white-space:pre-wrap;
+  overflow-wrap:break-word;
+}
+
+.nota-rodape{
+  display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px;
+}
+.nota-rodape-esquerda{ display:flex; align-items:center; gap:8px; min-width:0; }
+
+.btn-concluir-nota{ width:18px; height:18px; accent-color: rgba(0,0,0,0.45); cursor:pointer; flex-shrink:0; }
+.nota-data{ font-size:.82rem; font-weight:700; color: rgba(0,0,0,0.6); }
+
+.btn-deletar-nota{
+  position:absolute; top:8px; right:8px;
+  width:26px; height:26px; border-radius:6px; border:none;
+  background: rgba(0,0,0,0.12); color:#fff; font-weight:700; cursor:pointer;
+  opacity:0; transform: translateY(-6px); transition: all .18s ease; z-index:6;
+}
+.nota-adesiva:hover .btn-deletar-nota{ opacity:1; transform: translateY(0); background: rgba(255,80,80,0.95); }
+
+/* Paleta de cores */
+.nota-paleta-cores{ display:flex; align-items:center; gap:6px; position:relative; }
+.paleta-trigger{
+  width:22px; height:22px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+  font-size:13px; cursor:pointer; background: rgba(255,255,255,0.08); border:1px solid rgba(0,0,0,0.06);
+}
+.cor-opcao{
+  width:18px; height:18px; border-radius:50%; cursor:pointer; border:1px solid rgba(0,0,0,0.06);
+  transition: transform .14s ease; display:none;
+}
+.nota-paleta-cores.ativa .cor-opcao{ display:block; }
+.cor-opcao:hover{ transform: scale(1.12); }
+
+.nota-adesiva::before{
+  content:""; position:absolute; inset:-6px; border-radius:18px; z-index:0; pointer-events:none;
+  background: radial-gradient(circle at 10% 10%, rgba(255,215,0,0.04), transparent 25%);
+  mix-blend-mode: overlay; opacity:1; transition: filter .2s ease, opacity .2s ease;
+}
+.nota-adesiva:hover::before{ filter: blur(6px); }
+
+.nota-adesiva:hover{
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 18px rgba(255,215,0,0.18), 0 0 36px rgba(255,215,0,0.10);
+  z-index:30;
+}
+
+.nota-concluida{ opacity:0.58; filter: grayscale(50%); }
+.nota-concluida .nota-titulo, .nota-concluida .nota-descricao{ text-decoration: line-through 2px rgba(0,0,0,0.25); color: rgba(0,0,0,0.45); }
+
+/*  PAGINAÇÃO  */
+.container-paginacao{ width:100%; display:flex; justify-content:center; padding:18px 0; gap:10px; }
+.pagina-btn{ padding:8px 14px; border-radius:10px; border:1px solid rgba(255,215,0,0.12); background: rgba(255,255,255,0.04); color:var(--gold-1); cursor:pointer; font-weight:700; }
+.pagina-btn.pagina-ativa{ background: linear-gradient(90deg,var(--gold-1),var(--gold-2)); color:#000; }
+
+/*  RESPONSIVE  */
+@media (max-width:900px){
+  .container-aplicativo{ flex-direction:column; gap:18px; align-items:center; padding-bottom:48px; }
+  .coluna-entrada{ width:92%; max-width:720px; }
+  .coluna-notas{ justify-content:center; gap:16px; padding:0 6px; }
+  .nota-adesiva{ width: calc(50% - 20px); min-width:190px; }
+}
+@media (max-width:480px){
+  .nota-adesiva{ width:100%; }
+  .cartao-entrada{ padding:20px; border-radius:14px; }
+}
+
+/* utils */
+.nota-adesiva > *{ position:relative; z-index:5; }
+.campo-data-hora{ display:flex; gap:10px; width:100%; }
+.campo-data, .campo-hora{ flex:1; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.campo-data label, .campo-hora label{ font-size:.92rem; color:var(--muted); }
+.btn-deletar-nota, .btn-concluir-nota{ outline:none; }
+
+#selectPrioridade option {
+  background: #1c2430;
+  color: var(--gold-1);
+  font-weight: 600;
+}
+
